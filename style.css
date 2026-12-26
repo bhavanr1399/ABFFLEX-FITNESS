@@ -1,0 +1,653 @@
+
+/* =====================================
+   PREMIUM FITNESS & WELLNESS WEBSITE
+   COLOUR THEME: NAVY + TEAL + GOLD
+===================================== */
+
+:root {
+  --teal: #79B7AE;
+  --yellow: #D6B875;
+  --ink: #142B45;
+  --chalk: #F5F3EE;
+  --white: #FFFFFF;
+  --blue: #142B45;
+  --gold-dark: #B08D45;
+  --muted: #667386;
+}
+
+/* GENERAL */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Figtree", Arial, sans-serif;
+  background: var(--chalk);
+  color: var(--ink);
+  line-height: 1.6;
+  padding-bottom: 110px;
+}
+
+h1, h2, h3, .logo {
+  font-family: "Big Shoulders Display", Impact, sans-serif;
+  line-height: 1.1;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+section {
+  padding: 4.5rem 6%;
+}
+
+h2 {
+  font-size: 2.8rem;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.8rem;
+  margin-bottom: 0.7rem;
+}
+
+
+/* HEADER ALIGNMENT FIX */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 25px;
+  min-height: 100px;
+  padding: 12px 2%;
+  background: var(--white);
+  color: var(--blue);
+  box-shadow: 0 2px 12px rgba(20, 43, 69, 0.06);
+}
+
+/* LOGO */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.logo img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+/* NAVIGATION */
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 25px;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  white-space: nowrap;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--gold-dark);
+}
+
+/* RESERVE BUTTON */
+
+nav a.reserve-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  background: var(--yellow);
+  color: var(--ink);
+  border-radius: 7px;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 3px 10px rgba(20, 43, 69, 0.12);
+}
+
+nav a.reserve-link:hover {
+  background: var(--ink);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 1100px) {
+  header {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 15px 4%;
+    gap: 15px;
+  }
+
+  .logo {
+    font-size: 1.7rem;
+  }
+
+  .logo img {
+    width: 50px;
+    height: 50px;
+  }
+
+  nav {
+    gap: 8px 12px;
+  }
+
+  nav a {
+    font-size: 0.85rem;
+  }
+
+  nav a.reserve-link {
+    min-height: 42px;
+    padding: 0 14px;
+  }
+}
+
+/* HERO SECTION */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  min-height: 600px;
+  padding: 4.5rem 6%;
+  color: var(--white);
+  background: var(--ink);
+}
+
+
+
+/* BACKGROUND SLIDESHOW */
+
+.hero-slideshow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-slideshow .slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  animation: changeBackground 36s infinite;
+}
+
+/* Six images - 6 seconds each */
+
+.hero-slideshow .slide-1 { animation-delay: 0s; }
+.hero-slideshow .slide-2 { animation-delay: 6s; }
+.hero-slideshow .slide-3 { animation-delay: 12s; }
+.hero-slideshow .slide-4 { animation-delay: 18s; }
+.hero-slideshow .slide-5 { animation-delay: 24s; }
+.hero-slideshow .slide-6 { animation-delay: 30s; }
+
+@keyframes changeBackground {
+  0% {
+    opacity: 0;
+  }
+
+  3% {
+    opacity: 1;
+  }
+
+  16.66% {
+    opacity: 1;
+  }
+
+  19.66% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+
+/* DARK OVERLAY */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(10, 25, 42, 0.48);
+}
+
+/* HERO CONTENT */
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--white);
+}
+
+.hero p {
+  max-width: 32rem;
+  font-size: 1.15rem;
+  margin: 1.5rem 0 2rem;
+  color: var(--white);
+}
+
+/* RIGHT SIDE LOGO */
+.hero-logo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-logo img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* BUTTON */
+.button {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 0.9rem 1.8rem;
+  border-radius: 5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  background: var(--teal);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+/* PROGRAMS */
+.programs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.programs article {
+  border-top: 6px solid var(--teal);
+  padding: 1.2rem;
+  background: var(--white);
+  border-radius: 5px;
+}
+
+/* CLASS TIMINGS */
+.timings {
+  background: var(--white);
+}
+
+table {
+  width: 100%;
+  max-width: 700px;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.8rem 0.5rem;
+  border-bottom: 1px solid #D9DFE5;
+}
+
+th {
+  color: var(--ink);
+  background: var(--chalk);
+}
+
+/* ABOUT */
+.lead {
+  max-width: 38rem;
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+
+/* HOW IT WORKS */
+.how-it-works {
+  background: var(--white);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.steps article {
+  border-top: 5px solid var(--teal);
+  padding-top: 1.5rem;
+}
+
+.step-number {
+  display: inline-block;
+  font-family: "Big Shoulders Display", Impact, sans-serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--gold-dark);
+  margin-bottom: 1rem;
+}
+
+.steps p {
+  color: var(--muted);
+}
+
+/* TRAINING LOCATIONS */
+.training-locations {
+  background: var(--chalk);
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.location-card {
+  background: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.location-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(20, 43, 69, 0.12);
+}
+
+.location-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.location-content {
+  padding: 1.5rem;
+}
+
+.location-content h3 {
+  font-size: 1.8rem;
+  color: var(--ink);
+}
+
+.location-content p {
+  color: var(--muted);
+}
+
+/* CONTACT */
+.contact {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.contact a {
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--yellow);
+}
+
+.contact p {
+  margin-bottom: 0.5rem;
+}
+
+/* FOOTER */
+footer {
+  padding: 1.5rem 6%;
+  background: #0D1D30;
+  color: var(--white);
+  text-align: center;
+}
+
+/* FREE SESSION BAR */
+.free-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 560px;
+  padding: 0.6rem 0.6rem 0.6rem 1.8rem;
+  background: var(--ink);
+  border-radius: 100px;
+  text-align: left;
+  text-shadow: none;
+
+  /* FIXED BOTTOM POSITION */
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  margin: 0;
+  z-index: 100;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.free-text {
+  color: var(--white);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.free-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+  background: var(--chalk);
+  color: var(--ink);
+  border-radius: 100px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.free-btn:hover {
+  background: var(--yellow);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  background: var(--teal);
+  color: var(--ink);
+  border-radius: 50%;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .steps,
+  .location-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 0.8rem 1rem;
+  }
+
+  nav a {
+    font-size: 0.9rem;
+  }
+
+  section {
+    padding: 3rem 6%;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    min-height: 650px;
+    gap: 2rem;
+    padding: 3rem 6%;
+  }
+
+  .hero-content {
+    margin: auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-logo img {
+    max-width: 250px;
+  }
+
+  .steps,
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .location-card img {
+    height: 240px;
+  }
+
+  th, td {
+    font-size: 0.85rem;
+    padding: 0.7rem 0.3rem;
+  }
+
+  .free-bar {
+    padding-left: 1rem;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .free-btn {
+    padding-left: 0.9rem;
+    gap: 0.5rem;
+  }
+
+  .arrow {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .location-card {
+    transition: none;
+  }
+
+  .hero-slideshow .slide {
+    animation: none;
+    opacity: 0;
+  }
+
+  .hero-slideshow .slide:first-child {
+    opacity: 1;
+  }
+
+  .button,
+  .free-btn {
+    transition: none;
+  }
+}
+
+/* RESERVE A PERSONAL TRAINER - HIGHLIGHT */
+
+nav a.reserve-link {
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(20, 43, 69, 0.12);
+}
+
+nav a.reserve-link:hover {
+  background: var(--ink);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(20, 43, 69, 0.2);
+}
+
